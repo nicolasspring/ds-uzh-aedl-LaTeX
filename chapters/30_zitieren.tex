@@ -15,13 +15,46 @@
 \chapter{Zitieren}%
 \label{chap:zitieren}
 
-\section{Erste Erwähnung und ibidem}
+\section{Zitierstil}
+Diese Vorlage verwendet den Zitierstil gemäss dem Merkblatt für Arbeiten im Bereich ÄDL der Universität Zürich\footnote{\cite{MerkblaetterLeistungsnachweisen}}. Es wird eine Unterscheidung gemacht zwischen Primärtexten, Forschungsliteratur, Wörterbüchern und weiteren Quellen, wie z.B. Webseiten.
+Die \hyperref[biblio]{Bibliographie} am Ende des Dokuments ist entsprechend aufgeteilt in diese vier Kategorien. Details können in der Datei \texttt{preamble/bibliography.tex} eingesehen und angepasst werden. Wichtig ist es, Einträge in der \texttt{.bib}-Datei mit den entsprechenden Keywords \texttt{primary}, \texttt{secondary}, \texttt{dictionary} und \texttt{other} zu versehen, damit sie korrekt in die Bibliographie einsortiert werden.   
 
 
-\section{Quellentypen}
+\section{Zitierbefehlte}
+Der wichtigste Befehl zum Zitieren ist \texttt{\textbackslash cite\{...\}}, der ein Zitat an der Stelle des Befehls einfügt. Es gäbe auch den Befehl \texttt{\textbackslash fullcite\{...\}}, der die Langform des Zitats an der Stelle des Befehls einfügt.
+Dies ist aber in dieser Vorlage nicht nötig. Sie ist so konfiguriert, dass die Langform automatisch bei der ersten Erwähnung eines Textes verwendet wird, sofern es sich um eine Primärquelle handelt. Bei Forschungsliteratur wird bereits bei der ersten Erwähnung die Kurzform verwendet. Wörterbücher und weitere Quellen werden ebenfalls mit der Kurzform zitiert.
+
+In der Regel werden Zitate in Fussnoten gesetzt. In dieser Vorlage wird dies manuell mit \texttt{\textbackslash footnote\{\textbackslash cite\{...\}\}} gemacht.
+
+Mit dem Befehl \texttt{\textbackslash citeauthor\{...\}} kann man die Autorschaft direkt im Text zitieren. Dieser Befehl fügt den Namen des Autors direkt in den Text ein, z.B. \citeauthor{Freud2016}.
+
+Mit \texttt{\textbackslash citetitle\{...\}} kann man den Titel eines Textes zitieren. Dieser Befehl fügt den Titel direkt in den Text ein, z.B. \citetitle{Freud2016}.
+
+
+\section{Erste Erwähnung und ibidem bei Primärtexten und Forschungsliteratur}
+Herzog Ernst\footnote{\cite{ClassenAlbrecht2019HerzogErnst}} ist ein Primärtext. Hier zitiere ich ihn zum ersten Mal, deshalb wird die Langform verwendet.
+Wenn ich den Text auf derselben Seite nochmals zitiere\footnote{\cite{ClassenAlbrecht2019HerzogErnst}}, dann macht mir LaTeX automatisch ein \qdouble{Ebd.}.
+
+Dazwischen zitiere ich jetzt aber Forschungsliteratur, nämlich \citeauthor{BeresFrommelReidetal2021}.\footnote{\cite{BeresFrommelReidetal2021}}
+Bei Forschungsliteratur ist bereits die erste Erwähnung die Kurzform. Aber wenn ich das Werk auf derselben Seite nochmals zitiere, dann macht LaTeX auch hier automatisch ein \qdouble{Ebd.}\footnote{\cite{BeresFrommelReidetal2021}}
+
+Wenn ich jetzt danach wieder Herzog Ernst\footnote{\cite{ClassenAlbrecht2019HerzogErnst}} zitiere, dann macht LaTeX wieder die Kurzform, weil dazwischen ein anderer Text war, nämlich \citeauthor{BeresFrommelReidetal2021}\footnote{\cite{BeresFrommelReidetal2021}}
+
+
+\section{Wörterbücher}
+Ein Wörterbuch kann man ebenfalls zitieren, so wie das hier mit dem Wort \qsingle{Herzog} gemacht wird.\footnote{\cite[s.v. \qsingle{Herzog}]{DWDS}} Hier nochmals dasselbe Wörterbuch, aber anderes Wort.\footnote{\cite[s.v. \qsingle{Ernst}]{DWDS}} Hier gibt es kein \qdouble{Ebd.}, weil es ein anderes Stichwort ist, obwohl es dasselbe Wörterbuch ist.
+
+
+\section{Weitere Quellen}
+Zuletzt gibt es noch die Möglichkeit weitere Quellen zu zitieren, die nicht in die Kategorien Primärtexte, Forschungsliteratur oder Wörterbücher fallen, z.B. eine Webseite\footnote{\cite{OensingenBalsthalBahn}}.
+
+
 
 \newpage
 \section{Zitate auf neuer Seite}
+Hier zitiere ich die Primärtexte Herzog Ernst\footnote{\cite{ClassenAlbrecht2019HerzogErnst}} auf einer neuen Seite. Hier macht es kein \qdouble{Ebd.}, weil es die erste Erwähnung auf dieser Seite ist. Auch wird jetzt die Kurzform verwendet, weil es schon auf der vorherigen Seite die Langform gab.
+
+
 
 
 
