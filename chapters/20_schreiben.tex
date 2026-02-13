@@ -15,7 +15,74 @@
 \chapter{Schreiben in LaTeX}
 \label{kap:schreiben}
 
-lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+\section{Gliederung}
+Der Text kann mit den Standardgliederungsbefehlen wie \texttt{\textbackslash chapter\{...\}}, \\
+\texttt{\textbackslash section\{...\}} und \texttt{\textbackslash subsection\{...\}} strukturiert werden. Diese Befehle sorgen automatisch für die richtige Nummerierung und die Erstellung eines Inhaltsverzeichnisses.
+Die Verwendung von \texttt{\textbackslash chapter*}, \texttt{\textbackslash section*} und \texttt{\textbackslash subsection*} ermöglicht es, unnummerierte Kapitel, Abschnitte und Unterabschnitte zu erstellen, die nicht im Inhaltsverzeichnis erscheinen.
+
+
+\section{Absätze}
+In LaTeX zu schreiben ist eine andere Erfahrung als in einem klassischen Textverarbeitungsprogramm. Es erfordert ein wenig Einarbeitung, aber die Vorteile sind enorm, insbesondere wenn es um die Erstellung von wissenschaftlichen Arbeiten geht.
+Grundsätzlich kann man zu jedem Zeitpunkt auf eine neue Zeile wechseln, was die Übersichtlichkeit verbessert. Es ist nicht notwendig, Absätze durch manuelles Einfügen von Leerzeilen zu trennen, da LaTeX dies automatisch erledigt.
+
+Um auf einen neuen Absatz zu wechseln, genügt es, eine leere Zeile im Quelltext einzufügen. LaTeX erkennt dies als Beginn eines neuen Absatzes und fügt automatisch den entsprechenden Abstand ein.
+
+Möchte man einen Zeilenumbruch innerhalb eines Absatzes erzwingen, kann man den Befehl \texttt{\textbackslash\textbackslash} verwenden. \\
+Dieser Befehl teilt LaTeX mit, dass an dieser Stelle ein Zeilenumbruch erfolgen soll, ohne einen neuen Absatz zu beginnen.
+
+
+\section{Formatierung}
+Grundsätzlich kann man in LaTeX Text beliebig formattieren, wie man sich das z.B. aus Word gewöhnt ist.
+Es gibt jedoch einige Besonderheiten, die man beachten sollte. Zum Beispiel werden mehrere aufeinanderfolgende Leerzeichen in LaTeX als ein einziges Leerzeichen interpretiert.
+
+\textit{Kursive Schrift} fügt man mit dem Kommando \texttt{\textbackslash textit\{...\}} ein, während \textbf{fette Schrift} mit \texttt{\textbackslash textbf\{...\}} erzeugt wird. \\
+\underline{Unterstrichener Text} kann mit \texttt{\textbackslash underline\{...\}} erstellt werden, obwohl dies in wissenschaftlichen Arbeiten eher unüblich ist.
+
+Schriftgrössen ändert man, indem man die entsprechenden Befehle wie \texttt{\textbackslash large}, \texttt{\textbackslash Large} oder \texttt{\textbackslash LARGE} verwendet, je nachdem, wie gross der Text sein soll. Beispiele: {\large large} {\Large Large} {\LARGE LARGE}.
+Hoch- und Tiefstellungen werden mit \\
+\texttt{\textbackslash textsuperscript\{...\}} bzw. \texttt{\textbackslash textsubscript\{...\}} erzeugt, z.B. H\textsubscript{2}O.    
+
+
+\section{Fussnoten}
+Fussnoten\footnote{Beispielfussnote} können mit dem Befehl \texttt{\textbackslash footnote\{...\}} erstellt werden. LaTeX kümmert sich automatisch um die Nummerierung und die Platzierung der Fussnoten am Ende der Seite.
+
+
+\section{Bilder}
+Bilder können mit dem \texttt{figure}-Umgebung eingebunden werden. Hier ein Beispiel:
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\textwidth]{uzh_logo_d_pos.pdf}
+    \caption[Logo der Universität Zürich]{Logo der Universität Zürich\protect\footnotemark{} in der deutschen Version\protect\footnotemark{}.}
+    \label{fig:uzh_logo}
+\end{figure}
+\addtocounter{footnote}{-2}
+\stepcounter{footnote}\footnotetext{Fussnoten können auch Teil von Bild- und Tabellenunterschriften sein.}
+\stepcounter{footnote}\footnotetext{Das Logo ist auch in anderen Sprachen verfügbar.}
+In diesem Beispiel wird ein Bild mit der Breite von 50\% der Textbreite eingebunden.
+Die Bildunterschrift wird mit \texttt{\textbackslash caption\{...\}} erstellt, und das Bild erhält ein Label, damit man später im Text darauf verweisen kann, z.B. siehe Abbildung \ref{fig:uzh_logo}.
+
+\textbf{Hinweis zu Fussnoten in Bildunterschriften:} Der Befehl \texttt{\textbackslash footnote\{...\}} funktioniert nicht direkt in Gleitobjekten wie \texttt{figure} oder \texttt{table}. Stattdessen verwendet man \texttt{\textbackslash protect\textbackslash footnotemark\{\}} innerhalb der \texttt{\textbackslash caption} und \texttt{\textbackslash footnotetext\{...\}} ausserhalb der Umgebung. Bei mehreren Fussnoten muss der Zähler manuell mit \texttt{\textbackslash addtocounter} und \texttt{\textbackslash stepcounter} verwaltet werden.
+
+\section{Tabellen}
+Tabellen können mit der \texttt{tabular}-Umgebung erstellt werden. Hier ein Beispiel:
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{ccc}
+        \toprule
+        Spalte 1 & Spalte 2 & Spalte 3 \\
+        \midrule
+        A & B & C \\
+        \midrule
+        D & E & F \\
+        \bottomrule
+    \end{tabular}
+    \caption[Beispieltabelle]{Beispieltabelle mit drei Spalten\protect\footnotemark{}.}
+    \label{tab:beispiel}
+\end{table}
+\footnotetext{Hier kommt die Fussnote ohne \texttt{\textbackslash addtocounter} und \texttt{\textbackslash stepcounter} aus, weil es nur eine gibt.}
+
+In diesem Beispiel wird eine einfache Tabelle mit drei Spalten und zwei Zeilen erstellt. Die vertikalen Striche \texttt{|} erzeugen die Linien zwischen den Spalten, und die Befehle \texttt{\textbackslash toprule}, \texttt{\textbackslash midrule} und \texttt{\textbackslash bottomrule} fügen horizontale Linien ein.
+Auch hier können wir eine Beschriftung und ein Label hinzufügen, um später im Text darauf zu verweisen, z.B. siehe Tabelle \ref{tab:beispiel}.
 
 
 % self-defined macro: include bibliography even when compiling a single chapter
